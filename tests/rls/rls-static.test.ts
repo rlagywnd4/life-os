@@ -25,7 +25,9 @@ const userOwnedTables = [
   "life_context_documents",
   "life_context_entries",
   "calendar_events",
-  "action_schedule_changes"
+  "action_schedule_changes",
+  "project_milestones",
+  "project_records"
 ];
 
 describe("RLS migration", () => {
@@ -61,6 +63,10 @@ describe("RLS migration", () => {
       "create or replace function public.reschedule_action"
     );
     expect(sql).toContain("ACTION_NOT_SCHEDULABLE");
+    expect(sql).toContain("create or replace function public.create_project_plan");
+    expect(sql).toContain("p_source_inbox_id");
+    expect(sql).toContain("create or replace function public.delete_action_item");
+    expect(sql).toContain("create function public.convert_inbox_to_calendar_event");
   });
 
   it("guards action hierarchy ownership, project scope, and cycles", () => {
